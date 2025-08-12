@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สุขสันต์วันแม่</title>
+   
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #F8F9FA; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            cursor: pointer; 
+        }
+
+     
+        .hidden {
+            display: none;
+        }
+
+      
+        @keyframes revealCard {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotateY(-90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg);
+            }
+        }
+
+        .card {
+            width: 90%;
+            max-width: 450px;
+            padding: 2.5rem;
+            background-color: #d400ff; 
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            opacity: 0; 
+            transform: scale(0.5); 
+            animation: revealCard 1s ease-out forwards;
+            color: #4A4A4A;
+        }
+
+        .card h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #C70039; 
+            margin-bottom: 1.5rem;
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+
+        .initial-message {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6C757D;
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+   
+    <div id="initial-message" class="initial-message">
+        <p>กดบนหน้าจอเพื่อเปิดการ์ด</p>
+    </div>
+
+   
+    <div id="mom-card" class="card hidden">
+        <h1> เเฮปปี้วันเเม่นะคะป้า</h1>
+        <p>
+            วันเเม่ปีนี้ หงอยากบอกป้าว่า หงรักป้าน้า <br>
+            ป้าทำงานหนักมากเลย พักผ่อนเยอะๆนะคะ เเก่ไปหงนี่เเหละจะดูเเลป้าเอง <br>
+            ถ้าหงทำอะไรผิดไป หงขอโทษป้านะคะ <br>
+            อยู่กับหงไปนานๆนะคะ ขอให้ป้ารวยๆเฮงๆมากๆเลย<br>
+            หงอยู่ข้างๆป้าเสมอนะคะ<br>
+        </p>
+        <p class="mt-4 text-sm text-gray-600">รักป้าเจี้ยบน้า</p>
+    </div>
+
+    
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialMessage = document.getElementById('initial-message');
+            const momCard = document.getElementById('mom-card');
+
+          
+            document.body.addEventListener('click', () => {
+                
+                initialMessage.classList.add('hidden');
+               
+                momCard.classList.remove('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
